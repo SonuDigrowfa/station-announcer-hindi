@@ -3,7 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>स्टेशन अनाउंसर | Station Announcer (Hindi &amp; English)</title>
+  <title>Station Announcer — Indian Railway Hindi &amp; English Announcement Generator</title>
+  <meta name="description" content="Free online Indian Railway Station Announcer in Hindi and English. Enter any 5-digit train number to auto-load route &amp; generate realistic platform announcements, railway chime, coach position, and live LED display." />
+  <meta name="keywords" content="station announcer, indian railway station announcer, railway announcement generator hindi, train announcement simulator, platform announcement audio, railway chime sound, train number lookup" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://station-announcer-hindi.vercel.app/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ea580c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%93%A2%3C/text%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Station Announcer — Indian Railway Hindi &amp; English Announcement Generator" />
+  <meta property="og:description" content="Create realistic Indian Railways platform announcements in Hindi &amp; English with auto train lookup, railway chime, animated train view, and LED board." />
+  <meta property="og:url" content="https://station-announcer-hindi.vercel.app/" />
+  <meta property="og:site_name" content="Station Announcer" />
+  <meta property="og:locale" content="hi_IN" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Station Announcer — Indian Railway Hindi &amp; English Announcement Generator" />
+  <meta name="twitter:description" content="Free Indian Railway Station Announcer with 5-digit train auto-lookup, Hindi/English speech, railway chime, and coach position display." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Station Announcer",
+        "alternateName": "स्टेशन अनाउंसर — Indian Railway Announcement Simulator",
+        "url": "https://station-announcer-hindi.vercel.app/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["hi", "en"],
+        "description": "Online Indian Railway Station Announcer tool to generate realistic Hindi and English platform announcements with automatic 5-digit train lookup, railway chime audio, animated train visual, and LED departure board.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the Indian Railway Station Announcer work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enter any 5-digit Indian Railways train number, choose the announcement type (Arriving, Departing, On Platform, Running Late, Cancelled, or Coach Position), select Hindi, Bilingual, or English, and click Play to hear the railway chime followed by the announcement."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Station Announcer automatically fetch train name and route?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Typing a 5-digit train number automatically fetches the train name, source, destination, and via stations without needing any paid API key."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which languages are supported in Station Announcer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Station Announcer supports Pure Hindi (केवल हिंदी), Bilingual (Hindi + English), and Indian English announcements with adjustable speech speed and repeat mode."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet" />
@@ -12,10 +81,10 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon">📢</div>
+      <div class="brand-icon" aria-hidden="true">📢</div>
       <div>
-        <div class="brand-title">स्टेशन अनाउंसर • Station Announcer</div>
-        <div class="brand-sub">भारतीय रेलवे प्लेटफॉर्म उद्घोषणा — हिंदी और अंग्रेजी</div>
+        <h1 class="brand-title">स्टेशन अनाउंसर • Station Announcer</h1>
+        <p class="brand-sub">भारतीय रेलवे स्टेशन अनाउंसमेंट — हिंदी और इंग्लिश</p>
       </div>
     </div>
     <div class="top-right">
@@ -32,84 +101,84 @@
   </header>
 
   <main class="workspace">
-    <section class="controls-panel">
+    <section class="controls-panel" aria-label="Announcement Controls">
       <div>
-        <div class="sec-label">🚆 TRAIN NUMBER / ट्रेन नंबर (ऑटो-सर्च)</div>
+        <div class="sec-label">🚆 ट्रेन नंबर (ऑटो-सर्च)</div>
         <div class="num-input-wrap">
-          <input id="trainNumInput" class="input-box" type="tel" inputmode="numeric" maxlength="5" value="22436" placeholder="जैसे 22436, 12951, 12555..." />
+          <input id="trainNumInput" class="input-box" type="tel" inputmode="numeric" maxlength="5" value="22436" placeholder="जैसे 22436, 12951, 12555..." aria-label="5-digit Train Number" />
           <button id="fetchTrainBtn" class="fetch-btn" type="button">🔍 खोजें</button>
         </div>
-        <div id="lookupStatus" class="lookup-status">✨ कोई भी 5-अंकों का ट्रेन नंबर डालें — नाम व रूट अपने आप आ जाएगा</div>
+        <div id="lookupStatus" class="lookup-status">5 अंकों का ट्रेन नंबर डालें — नाम और रूट अपने आप आ जाएगा</div>
         <div class="preset-row" id="presetRow"></div>
       </div>
 
       <div class="route-card">
         <div class="route-meta" id="routeMetaText"></div>
         <div class="custom-grid">
-          <input id="trainNameHiInput" class="mini-input" type="text" placeholder="ट्रेन नाम (हिंदी)" />
-          <input id="trainNameEnInput" class="mini-input" type="text" placeholder="Train Name (English)" />
-          <input id="fromHiInput" class="mini-input" type="text" placeholder="कहाँ से (From)" />
-          <input id="toHiInput" class="mini-input" type="text" placeholder="कहाँ तक (To)" />
+          <input id="trainNameHiInput" class="mini-input" type="text" placeholder="ट्रेन का नाम (हिंदी)" aria-label="Train Name in Hindi" />
+          <input id="trainNameEnInput" class="mini-input" type="text" placeholder="Train Name (English)" aria-label="Train Name in English" />
+          <input id="fromHiInput" class="mini-input" type="text" placeholder="कहाँ से (From)" aria-label="Source Station" />
+          <input id="toHiInput" class="mini-input" type="text" placeholder="कहाँ तक (To)" aria-label="Destination Station" />
         </div>
         <div class="route-endpoints">
-          <div><div class="ep-tag">FROM / प्रस्थान</div><div class="ep-name" id="epFrom">नई दिल्ली</div></div>
+          <div><div class="ep-tag">कहाँ से (FROM)</div><div class="ep-name" id="epFrom">नई दिल्ली</div></div>
           <div class="ep-line"><span>🚆</span></div>
-          <div style="text-align:right;"><div class="ep-tag">TO / गंतव्य</div><div class="ep-name" id="epTo">वाराणसी जंक्शन</div></div>
+          <div style="text-align:right;"><div class="ep-tag">कहाँ तक (TO)</div><div class="ep-name" id="epTo">वाराणसी जंक्शन</div></div>
         </div>
       </div>
 
       <div>
-        <div class="sec-label">📢 ANNOUNCEMENT / उद्घोषणा प्रकार</div>
+        <div class="sec-label">📢 अनाउंसमेंट का प्रकार</div>
         <div class="type-grid" id="typeGrid"></div>
         <div id="delayRow" style="display:none;margin-top:8px;">
-          <input id="delayInput" class="mini-input" type="number" min="5" max="720" value="45" placeholder="देरी (मिनट में)" />
+          <input id="delayInput" class="mini-input" type="number" min="5" max="720" value="45" placeholder="कितनी देरी (मिनट में)" aria-label="Delay in minutes" />
         </div>
       </div>
 
       <div>
-        <div class="sec-label">🌐 LANGUAGE / उद्घोषणा भाषा</div>
+        <div class="sec-label">🌐 भाषा चुनें</div>
         <div class="lang-row" id="langRow">
           <button class="lang-btn active" data-lang="hi"><strong>केवल हिंदी</strong><small>Pure Hindi</small></button>
-          <button class="lang-btn" data-lang="bi"><strong>हिंदी + English</strong><small>Bilingual</small></button>
+          <button class="lang-btn" data-lang="bi"><strong>हिंदी + इंग्लिश</strong><small>Bilingual</small></button>
           <button class="lang-btn" data-lang="en"><strong>English</strong><small>Indian English</small></button>
         </div>
       </div>
 
       <div>
-        <div class="sec-label">🚉 PLATFORM / प्लेटफॉर्म नंबर</div>
+        <div class="sec-label">🚉 प्लेटफॉर्म नंबर</div>
         <div class="pf-row" id="pfRow"></div>
       </div>
 
       <div class="audio-opts">
         <div class="rate-wrap">
-          <span class="sec-label" style="margin:0;">🎛️ स्पीड: <b id="rateVal">0.94x</b></span>
-          <input id="rateInput" type="range" min="0.75" max="1.20" step="0.05" value="0.94" />
+          <span class="sec-label" style="margin:0;">🎛️ आवाज़ की स्पीड: <b id="rateVal">0.94x</b></span>
+          <input id="rateInput" type="range" min="0.75" max="1.20" step="0.05" value="0.94" aria-label="Announcement Speed" />
         </div>
-        <label class="via-check"><input type="checkbox" id="repeatToggle" /><span>2 बार बोलें (Repeat 2x)</span></label>
+        <label class="via-check"><input type="checkbox" id="repeatToggle" /><span>2 बार चलाएं</span></label>
       </div>
 
       <div>
         <div class="via-header">
-          <label class="via-check"><input type="checkbox" id="viaToggle" checked /><span>वाया स्टेशन बोलें (Via stations)</span></label>
+          <label class="via-check"><input type="checkbox" id="viaToggle" checked /><span>बीच के स्टेशन भी बोलें (Via)</span></label>
         </div>
         <div class="via-list" id="viaList"></div>
-        <button class="add-via-btn" id="addViaBtn">+ नया वाया स्टेशन जोड़ें</button>
+        <button class="add-via-btn" id="addViaBtn">+ नया स्टेशन जोड़ें</button>
       </div>
 
       <div class="cta-row">
-        <button class="play-cta" id="playBtn">🔊 उद्घोषणा चलाएं</button>
-        <button class="chime-cta" id="chimeBtn" title="घंटी सुनें">🔔</button>
+        <button class="play-cta" id="playBtn">🔊 अनाउंसमेंट चलाएं</button>
+        <button class="chime-cta" id="chimeBtn" title="घंटी सुनें" aria-label="Play Railway Chime">🔔</button>
         <button class="stop-cta" id="stopBtn">⏹ रोकें</button>
       </div>
     </section>
 
-    <section class="visual-panel">
+    <section class="visual-panel" aria-label="Live Platform Display and Audio Player">
       <div class="scene-card">
         <div class="scene-roof"></div>
         <div class="ohe-wire"></div>
         <div class="scene-clock" id="clockBox">10:15</div>
         <div class="station-board-tag" id="stationBoardTag">नई दिल्ली जंक्शन • NEW DELHI JN</div>
-        <div class="pf-board" id="pfBoard">आगमन • PF 1</div>
+        <div class="pf-board" id="pfBoard">आ रही है • PF 1</div>
         <div class="track-area">
           <div class="train-unit livery-vb arriving" id="trainUnit">
             <div class="loco">
@@ -126,21 +195,21 @@
       </div>
 
       <div class="coach-strip-card">
-        <div class="sec-label" style="color:#94a3b8;margin-bottom:8px;">🚃 COACH POSITION / कोच क्रम (इंजन से)</div>
+        <div class="sec-label" style="color:#94a3b8;margin-bottom:8px;">🚃 कोच पोजीशन (इंजन से)</div>
         <div class="coach-strip" id="coachStrip"></div>
       </div>
 
       <div class="player-card">
         <div class="player-top">
-          <div class="mic-badge">🎙️</div>
-          <div style="min-width:0;"><div class="now-label">NOW ANNOUNCING • अभी उद्घोषणा</div><div class="now-title" id="nowTitle">22436 वंदे भारत एक्सप्रेस • आ रही है</div></div>
+          <div class="mic-badge" aria-hidden="true">🎙️</div>
+          <div style="min-width:0;"><div class="now-label">अभी चल रहा है • NOW ANNOUNCING</div><div class="now-title" id="nowTitle">22436 वंदे भारत एक्सप्रेस • आ रही है</div></div>
         </div>
         <div class="eq-bars" id="eqBars"></div>
         <div class="transcript-box"><div id="transcriptHi"></div><div class="transcript-en" id="transcriptEn"></div></div>
       </div>
 
       <div class="led-board">
-        <div class="led-head"><span>आगमन • प्रस्थान &nbsp;|&nbsp; DEPARTURES • ARRIVALS</span><span>PF / प्लेटफॉर्म</span></div>
+        <div class="led-head"><span>आगमन • प्रस्थान &nbsp;|&nbsp; DEPARTURES • ARRIVALS</span><span>प्लेटफॉर्म</span></div>
         <div class="led-row">
           <div class="led-num" id="ledNum">22436</div>
           <div style="min-width:0;"><div class="led-name" id="ledName">वंदे भारत एक्सप्रेस</div><div class="led-route" id="ledRoute">नई दिल्ली → वाराणसी जंक्शन</div></div>
@@ -150,6 +219,30 @@
       </div>
     </section>
   </main>
+
+  <footer class="seo-footer">
+    <div class="seo-card">
+      <h2>Indian Railway Station Announcer — Hindi &amp; English Platform Announcement Simulator</h2>
+      <p><strong>Station Announcer</strong> एक फ्री ऑनलाइन टूल है जो भारतीय रेलवे के प्लेटफॉर्म जैसी हिंदी और इंग्लिश अनाउंसमेंट बनाता है। बस 5 अंकों का ट्रेन नंबर डालें और ट्रेन का नाम, रूट और बीच के स्टेशन अपने आप लोड हो जाएंगे।</p>
+      <div class="seo-grid">
+        <div>
+          <h3>Key Features</h3>
+          <ul>
+            <li>Auto-lookup for 5-digit Indian Railways train numbers</li>
+            <li>Authentic railway chime sound before voice announcement</li>
+            <li>6 modes: Arriving, Departing, On Platform, Running Late, Cancelled &amp; Coach Position</li>
+            <li>Pure Hindi, Bilingual (Hindi + English), and English voice support on mobile &amp; desktop</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Frequently Asked Questions</h3>
+          <p><strong>Q: How do I use Station Announcer?</strong><br />Enter any 5-digit train number (like 22436, 12951, or 12555), pick a platform number and language, and press Play.</p>
+          <p><strong>Q: Can I customize station names and via stops?</strong><br />Yes, you can edit the train name, source, destination, and add or remove via stations anytime.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
