@@ -1,0 +1,18 @@
+# Station Announcer
+
+> A free, unofficial browser simulator for Hindi and English railway platform announcements. It is not an official train-status or ticketing service.
+
+Enter a five-digit train number or choose a preset. When route data is available, the lookup fills in the train name, origin, destination, and intermediate stops. You can edit these details, choose a platform and announcement mode, and select Hindi, English, or bilingual playback. Voice availability depends on browser and device support.
+
+## App
+
+- [Station Announcer](https://station-announcer-hindi.vercel.app/): Train lookup, editable via stops, platform display, transcript, chime, and announcement controls.
+
+## Announcement modes
+
+- On Platform, Arriving, Departing, Running Late, Cancelled, and Coach Position.
+- Platform numbers, delay values, and coach positions in the simulator are not live railway information.
+
+## Optional
+
+- [Sitemap](https://station-announcer-hindi.vercel.app/sitemap.xml): The indexable homepage URL.

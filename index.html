@@ -17,8 +17,15 @@
   <meta property="og:url" content="https://station-announcer-hindi.vercel.app/" />
   <meta property="og:site_name" content="Station Announcer" />
   <meta property="og:locale" content="hi_IN" />
+  <meta property="og:image" content="https://station-announcer-hindi.vercel.app/station-announcer-social.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Station Announcer: Hindi and English railway platform announcement simulator" />
 
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://station-announcer-hindi.vercel.app/station-announcer-social.png" />
+  <meta name="twitter:image:alt" content="Station Announcer: Hindi and English railway platform announcement simulator" />
   <meta name="twitter:title" content="Station Announcer — Indian Railway Hindi &amp; English Announcement Generator" />
   <meta name="twitter:description" content="Free Indian Railway Station Announcer with 5-digit train auto-lookup, Hindi/English speech, railway chime, and coach position display." />
 
@@ -27,13 +34,23 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": "https://station-announcer-hindi.vercel.app/#website",
+        "url": "https://station-announcer-hindi.vercel.app/",
+        "name": "Station Announcer",
+        "alternateName": "स्टेशन अनाउंसर"
+      },
+      {
         "@type": "WebApplication",
         "name": "Station Announcer",
         "alternateName": "स्टेशन अनाउंसर — Indian Railway Announcement Simulator",
         "url": "https://station-announcer-hindi.vercel.app/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
-        "inLanguage": ["hi", "en"],
+        "inLanguage": [
+          "hi",
+          "en"
+        ],
         "description": "Online Indian Railway Station Announcer tool to generate realistic Hindi and English platform announcements with automatic 5-digit train lookup, railway chime audio, animated train visual, and LED departure board.",
         "offers": {
           "@type": "Offer",
@@ -46,26 +63,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does the Indian Railway Station Announcer work?",
+            "name": "How do I use Station Announcer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Enter any 5-digit Indian Railways train number, choose the announcement type (Arriving, Departing, On Platform, Running Late, Cancelled, or Coach Position), select Hindi, Bilingual, or English, and click Play to hear the railway chime followed by the announcement."
+              "text": "Enter any 5-digit train number (like 22436, 12951, or 12555), pick a platform number and language, and press Play."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Station Announcer automatically fetch train name and route?",
+            "name": "Can I customize station names and via stops?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Typing a 5-digit train number automatically fetches the train name, source, destination, and via stations without needing any paid API key."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which languages are supported in Station Announcer?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Station Announcer supports Pure Hindi (केवल हिंदी), Bilingual (Hindi + English), and Indian English announcements with adjustable speech speed and repeat mode."
+              "text": "Yes, you can edit the train name, source, destination, and add or remove via stations anytime."
             }
           }
         ]
