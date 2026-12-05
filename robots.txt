@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://station-announcer-hindi.vercel.app/sitemap.xml
