@@ -1,0 +1,8 @@
+{
+  "name": "station-announcer",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@echogarden/espeak-ng-emscripten": "https://codeload.github.com/echogarden-project/espeak-ng-emscripten/tar.gz/7ab07eba2d966ce45040c88d9be953e1d68640e7"
+  }
+}

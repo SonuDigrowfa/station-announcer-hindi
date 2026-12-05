@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/regional-voice.mjs": {
+      "includeFiles": "node_modules/@echogarden/espeak-ng-emscripten/espeak-ng.data",
+      "maxDuration": 10
+    }
+  }
+}
