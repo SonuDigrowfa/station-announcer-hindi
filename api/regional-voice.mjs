@@ -26,6 +26,30 @@ function makeWav(chunks, count, hz) {
   return wav;
 }
 
+function splitByPronunciation(text, language) {
+  const runs = [];
+  let mode = null, chunk = "", lead = "";
+  for (const token of text.match(/\p{L}[\p{L}\p{M}\u200c\u200d]*|[^\p{L}]+/gu) || []) {
+    let next = null;
+    if (/\p{Script=Latin}/u.test(token)) next = "en-in";
+    else if (language !== "mr" && /\p{Script=Devanagari}/u.test(token)) next = "hi";
+    else if (/\p{L}/u.test(token)) next = language;
+    if (!next) {
+      if (mode) chunk += token; else lead += token;
+    } else {
+      if (mode && next !== mode) {
+        runs.push([mode, chunk.trim()]);
+        chunk = "";
+      }
+      chunk += lead + token;
+      lead = "";
+      mode = next;
+    }
+  }
+  if (chunk.trim()) runs.push([mode, chunk.trim()]);
+  return runs.length && runs.length <= 28 ? runs : [[language, text]];
+}
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
@@ -48,17 +72,22 @@ export default async function handler(req, res) {
   }
   try {
     const voice = await getSynthesizer();
-    if (voice.set_voice("", language, 0, 0, "") !== 0) throw Error("Voice unavailable");
-    voice.set_rate(165);
     const chunks = [];
     let count = 0, tooLong = false;
-    voice.synthesize(text, chunk => {
-      if (!chunk?.length) return false;
-      if (count + chunk.length > maxSamples) { tooLong = true; return true; }
-      count += chunk.length;
-      chunks.push(chunk.slice());
-      return false;
-    });
+    const runs = splitByPronunciation(text, language);
+    for (const [locale, phrase] of runs) {
+      if (voice.set_voice("", locale, 0, 0, "") !== 0) throw Error("Voice unavailable");
+      voice.set_rate(135);
+      voice.set_pitch(47);
+      voice.synthesize(phrase, chunk => {
+        if (!chunk?.length) return false;
+        if (count + chunk.length > maxSamples) { tooLong = true; return true; }
+        count += chunk.length;
+        chunks.push(chunk.slice());
+        return false;
+      });
+      if (tooLong) break;
+    }
     if (tooLong) return res.status(422).json({ error: "The audio is too long. Try fewer via stations." });
     if (!count) throw Error("Empty audio");
     res.setHeader("Content-Type", "audio/wav");

@@ -2,7 +2,7 @@
 
 > A free, unofficial browser simulator for Hindi and English railway platform announcements. It is not an official train-status or ticketing service.
 
-Enter a five-digit train number or choose a preset. When route data is available, the lookup fills in the train name, origin, destination, and intermediate stops. You can edit these details, choose a platform and announcement mode, and select Hindi, English, or bilingual playback. Voice availability depends on browser and device support.
+Enter a five-digit train number or choose a preset. When route data is available, the lookup fills in the train name, origin, destination, and intermediate stops. You can edit these details, choose a platform and announcement mode, and select Hindi, Indian English, or one of ten regional languages. For regional languages, the site generates fallback audio when the browser does not offer a matching voice.
 
 ## App
 
