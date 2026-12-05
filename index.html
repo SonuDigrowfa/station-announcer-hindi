@@ -2,8 +2,8 @@
 <html lang="hi" oncontextmenu="return false">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>स्टेशन उद्घोषक | Station Announcer (Hindi &amp; English)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>स्टेशन अनाउंसर | Station Announcer (Hindi &amp; English)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet" />
@@ -14,8 +14,8 @@
     <div class="brand">
       <div class="brand-icon">📢</div>
       <div>
-        <div class="brand-title">स्टेशन उद्घोषक • Station Announcer</div>
-        <div class="brand-sub">भारतीय रेलवे प्लेटफॉर्म उद्घोषणा — हिंदी और अंग्रेज़ी</div>
+        <div class="brand-title">स्टेशन अनाउंसर • Station Announcer</div>
+        <div class="brand-sub">भारतीय रेलवे प्लेटफॉर्म उद्घोषणा — हिंदी और अंग्रेजी</div>
       </div>
     </div>
     <div class="top-right">
@@ -30,13 +30,19 @@
       <div class="status-pill"><span class="status-dot"></span> ऑडियो तैयार</div>
     </div>
   </header>
+
   <main class="workspace">
     <section class="controls-panel">
       <div>
-        <div class="sec-label">🚆 TRAIN NUMBER / ट्रेन नंबर</div>
-        <input id="trainNumInput" class="input-box" type="text" value="22436" placeholder="जैसे 22436, 22535, 12951..." />
+        <div class="sec-label">🚆 TRAIN NUMBER / ट्रेन नंबर (ऑटो-सर्च)</div>
+        <div class="num-input-wrap">
+          <input id="trainNumInput" class="input-box" type="tel" inputmode="numeric" maxlength="5" value="22436" placeholder="जैसे 22436, 12951, 12555..." />
+          <button id="fetchTrainBtn" class="fetch-btn" type="button">🔍 खोजें</button>
+        </div>
+        <div id="lookupStatus" class="lookup-status">✨ कोई भी 5-अंकों का ट्रेन नंबर डालें — नाम व रूट अपने आप आ जाएगा</div>
         <div class="preset-row" id="presetRow"></div>
       </div>
+
       <div class="route-card">
         <div class="route-meta" id="routeMetaText"></div>
         <div class="custom-grid">
@@ -51,32 +57,37 @@
           <div style="text-align:right;"><div class="ep-tag">TO / गंतव्य</div><div class="ep-name" id="epTo">वाराणसी जंक्शन</div></div>
         </div>
       </div>
+
       <div>
-        <div class="sec-label">📣 ANNOUNCEMENT / उद्घोषणा प्रकार</div>
+        <div class="sec-label">📢 ANNOUNCEMENT / उद्घोषणा प्रकार</div>
         <div class="type-grid" id="typeGrid"></div>
         <div id="delayRow" style="display:none;margin-top:8px;">
           <input id="delayInput" class="mini-input" type="number" min="5" max="720" value="45" placeholder="देरी (मिनट में)" />
         </div>
       </div>
+
       <div>
         <div class="sec-label">🌐 LANGUAGE / उद्घोषणा भाषा</div>
         <div class="lang-row" id="langRow">
-          <button class="lang-btn active" data-lang="hi"><strong>केवल हिन्दी</strong><small>Pure Hindi</small></button>
-          <button class="lang-btn" data-lang="bi"><strong>हिन्दी + English</strong><small>Bilingual</small></button>
+          <button class="lang-btn active" data-lang="hi"><strong>केवल हिंदी</strong><small>Pure Hindi</small></button>
+          <button class="lang-btn" data-lang="bi"><strong>हिंदी + English</strong><small>Bilingual</small></button>
           <button class="lang-btn" data-lang="en"><strong>English</strong><small>Indian English</small></button>
         </div>
       </div>
+
       <div>
         <div class="sec-label">🚉 PLATFORM / प्लेटफॉर्म नंबर</div>
         <div class="pf-row" id="pfRow"></div>
       </div>
+
       <div class="audio-opts">
         <div class="rate-wrap">
-          <span class="sec-label" style="margin:0;">🎚️ स्पीड: <b id="rateVal">0.94x</b></span>
+          <span class="sec-label" style="margin:0;">🎛️ स्पीड: <b id="rateVal">0.94x</b></span>
           <input id="rateInput" type="range" min="0.75" max="1.20" step="0.05" value="0.94" />
         </div>
         <label class="via-check"><input type="checkbox" id="repeatToggle" /><span>2 बार बोलें (Repeat 2x)</span></label>
       </div>
+
       <div>
         <div class="via-header">
           <label class="via-check"><input type="checkbox" id="viaToggle" checked /><span>वाया स्टेशन बोलें (Via stations)</span></label>
@@ -84,12 +95,14 @@
         <div class="via-list" id="viaList"></div>
         <button class="add-via-btn" id="addViaBtn">+ नया वाया स्टेशन जोड़ें</button>
       </div>
+
       <div class="cta-row">
         <button class="play-cta" id="playBtn">🔊 उद्घोषणा चलाएं</button>
         <button class="chime-cta" id="chimeBtn" title="घंटी सुनें">🔔</button>
         <button class="stop-cta" id="stopBtn">⏹ रोकें</button>
       </div>
     </section>
+
     <section class="visual-panel">
       <div class="scene-card">
         <div class="scene-roof"></div>
@@ -111,23 +124,26 @@
         </div>
         <div class="platform-floor"><span class="pax"></span><span class="pax"></span><span class="pax"></span><span class="pax"></span><span class="pax"></span></div>
       </div>
+
       <div class="coach-strip-card">
         <div class="sec-label" style="color:#94a3b8;margin-bottom:8px;">🚃 COACH POSITION / कोच क्रम (इंजन से)</div>
         <div class="coach-strip" id="coachStrip"></div>
       </div>
+
       <div class="player-card">
         <div class="player-top">
           <div class="mic-badge">🎙️</div>
-          <div><div class="now-label">NOW ANNOUNCING • अभी उद्घोषणा</div><div class="now-title" id="nowTitle">22436 वंदे भारत एक्सप्रेस • आ रही है</div></div>
+          <div style="min-width:0;"><div class="now-label">NOW ANNOUNCING • अभी उद्घोषणा</div><div class="now-title" id="nowTitle">22436 वंदे भारत एक्सप्रेस • आ रही है</div></div>
         </div>
         <div class="eq-bars" id="eqBars"></div>
         <div class="transcript-box"><div id="transcriptHi"></div><div class="transcript-en" id="transcriptEn"></div></div>
       </div>
+
       <div class="led-board">
         <div class="led-head"><span>आगमन • प्रस्थान &nbsp;|&nbsp; DEPARTURES • ARRIVALS</span><span>PF / प्लेटफॉर्म</span></div>
         <div class="led-row">
           <div class="led-num" id="ledNum">22436</div>
-          <div><div class="led-name" id="ledName">वंदे भारत एक्सप्रेस</div><div class="led-route" id="ledRoute">नई दिल्ली → वाराणसी जंक्शन</div></div>
+          <div style="min-width:0;"><div class="led-name" id="ledName">वंदे भारत एक्सप्रेस</div><div class="led-route" id="ledRoute">नई दिल्ली → वाराणसी जंक्शन</div></div>
           <div class="led-pf" id="ledPf">PF 1</div>
         </div>
         <div class="led-ticker"><marquee scrollamount="4">यात्रीगण कृपया ध्यान दें — कृपया पीली रेखा के पीछे खड़े रहें • अपने सामान की सुरक्षा स्वयं करें • भारतीय रेल आपकी सुखद यात्रा की कामना करती है।</marquee></div>
