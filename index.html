@@ -8,7 +8,7 @@
   <meta name="keywords" content="station announcer, indian railway station announcer, railway announcement generator hindi, train announcement simulator, platform announcement audio, railway chime sound, train number lookup" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://station-announcer-hindi.vercel.app/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ea580c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%93%A2%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ea580c%22%2F%3E%3Cg%20transform%3D%22translate(11%2011)%20scale(1.75)%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2010%2017-5v14l-17-5zM8%2015l2%205h3l-2-4M20%2010a2%202%200%200%201%200%204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Station Announcer — Indian Railway Hindi &amp; English Announcement Generator" />
@@ -79,9 +79,28 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="sa-icon-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 17-5v14l-17-5zM8 15l2 5h3l-2-4M20 10a2 2 0 0 1 0 4"/></g></symbol>
+    <symbol id="sa-icon-train" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 10h14M12 3v7M8 18l-2 3m10-3 2 3M9 14h.01M15 14h.01"/></g></symbol>
+    <symbol id="sa-icon-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></g></symbol>
+    <symbol id="sa-icon-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4" ry="9"/></g></symbol>
+    <symbol id="sa-icon-platform" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-7h6v7M3 11l9-8 9 8"/></g></symbol>
+    <symbol id="sa-icon-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-7 1v4"/></g></symbol>
+    <symbol id="sa-icon-volume" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></g></symbol>
+    <symbol id="sa-icon-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7m4 10a2 2 0 0 0 4 0"/></g></symbol>
+    <symbol id="sa-icon-stop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></g></symbol>
+    <symbol id="sa-icon-coach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M3 11h18M9 5v6m6-6v6M7 17v3m10-3v3"/></g></symbol>
+    <symbol id="sa-icon-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 1 0 14 0m-7 7v3m-3 0h6"/></g></symbol>
+    <symbol id="sa-icon-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></g></symbol>
+    <symbol id="sa-icon-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></g></symbol>
+    <symbol id="sa-icon-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="sa-icon-ban" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></g></symbol>
+    <symbol id="sa-icon-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></g></symbol>
+    <symbol id="sa-icon-warning" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 4 9 16H3zm0 6v4m0 3h.01"/></g></symbol>
+  </svg>
   <header class="topbar">
     <div class="brand">
-      <div class="brand-icon" aria-hidden="true">📢</div>
+      <div class="brand-icon" aria-hidden="true"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-megaphone"></use></svg></div>
       <div>
         <h1 class="brand-title">स्टेशन अनाउंसर • Station Announcer</h1>
         <p class="brand-sub">भारतीय रेलवे स्टेशन अनाउंसमेंट — हिंदी और इंग्लिश</p>
@@ -103,10 +122,10 @@
   <main class="workspace">
     <section class="controls-panel" aria-label="Announcement Controls">
       <div>
-        <div class="sec-label">🚆 ट्रेन नंबर (ऑटो-सर्च)</div>
+        <div class="sec-label"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-train"></use></svg> ट्रेन नंबर (ऑटो-सर्च)</div>
         <div class="num-input-wrap">
           <input id="trainNumInput" class="input-box" type="tel" inputmode="numeric" maxlength="5" value="22436" placeholder="जैसे 22436, 12951, 12555..." aria-label="5-digit Train Number" />
-          <button id="fetchTrainBtn" class="fetch-btn" type="button">🔍 खोजें</button>
+          <button id="fetchTrainBtn" class="fetch-btn" type="button"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-search"></use></svg> खोजें</button>
         </div>
         <div id="lookupStatus" class="lookup-status">5 अंकों का ट्रेन नंबर डालें — नाम और रूट अपने आप आ जाएगा</div>
         <div class="preset-row" id="presetRow"></div>
@@ -122,13 +141,13 @@
         </div>
         <div class="route-endpoints">
           <div><div class="ep-tag">कहाँ से (FROM)</div><div class="ep-name" id="epFrom">नई दिल्ली</div></div>
-          <div class="ep-line"><span>🚆</span></div>
+          <div class="ep-line"><span><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-train"></use></svg></span></div>
           <div style="text-align:right;"><div class="ep-tag">कहाँ तक (TO)</div><div class="ep-name" id="epTo">वाराणसी जंक्शन</div></div>
         </div>
       </div>
 
       <div>
-        <div class="sec-label">📢 अनाउंसमेंट का प्रकार</div>
+        <div class="sec-label"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-megaphone"></use></svg> अनाउंसमेंट का प्रकार</div>
         <div class="type-grid" id="typeGrid"></div>
         <div id="delayRow" style="display:none;margin-top:8px;">
           <input id="delayInput" class="mini-input" type="number" min="5" max="720" value="45" placeholder="कितनी देरी (मिनट में)" aria-label="Delay in minutes" />
@@ -136,7 +155,7 @@
       </div>
 
       <div>
-        <div class="sec-label">🌐 भाषा चुनें</div>
+        <div class="sec-label"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-globe"></use></svg> भाषा चुनें</div>
         <div class="lang-row" id="langRow">
           <button class="lang-btn active" data-lang="hi"><strong>केवल हिंदी</strong><small>Pure Hindi</small></button>
           <button class="lang-btn" data-lang="bi"><strong>हिंदी + इंग्लिश</strong><small>Bilingual</small></button>
@@ -145,13 +164,13 @@
       </div>
 
       <div>
-        <div class="sec-label">🚉 प्लेटफॉर्म नंबर</div>
+        <div class="sec-label"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-platform"></use></svg> प्लेटफॉर्म नंबर</div>
         <div class="pf-row" id="pfRow"></div>
       </div>
 
       <div class="audio-opts">
         <div class="rate-wrap">
-          <span class="sec-label" style="margin:0;">🎛️ आवाज़ की स्पीड: <b id="rateVal">0.94x</b></span>
+          <span class="sec-label" style="margin:0;"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-sliders"></use></svg> आवाज़ की स्पीड: <b id="rateVal">0.94x</b></span>
           <input id="rateInput" type="range" min="0.75" max="1.20" step="0.05" value="0.94" aria-label="Announcement Speed" />
         </div>
         <label class="via-check"><input type="checkbox" id="repeatToggle" /><span>2 बार चलाएं</span></label>
@@ -166,9 +185,9 @@
       </div>
 
       <div class="cta-row">
-        <button class="play-cta" id="playBtn">🔊 अनाउंसमेंट चलाएं</button>
-        <button class="chime-cta" id="chimeBtn" title="घंटी सुनें" aria-label="Play Railway Chime">🔔</button>
-        <button class="stop-cta" id="stopBtn">⏹ रोकें</button>
+        <button class="play-cta" id="playBtn"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-volume"></use></svg> अनाउंसमेंट चलाएं</button>
+        <button class="chime-cta" id="chimeBtn" title="घंटी सुनें" aria-label="Play Railway Chime"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-bell"></use></svg></button>
+        <button class="stop-cta" id="stopBtn"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-stop"></use></svg> रोकें</button>
       </div>
     </section>
 
@@ -195,13 +214,13 @@
       </div>
 
       <div class="coach-strip-card">
-        <div class="sec-label" style="color:#94a3b8;margin-bottom:8px;">🚃 कोच पोजीशन (इंजन से)</div>
+        <div class="sec-label" style="color:#94a3b8;margin-bottom:8px;"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-coach"></use></svg> कोच पोजीशन (इंजन से)</div>
         <div class="coach-strip" id="coachStrip"></div>
       </div>
 
       <div class="player-card">
         <div class="player-top">
-          <div class="mic-badge" aria-hidden="true">🎙️</div>
+          <div class="mic-badge" aria-hidden="true"><svg width="1em" height="1em" aria-hidden="true" focusable="false" style="vertical-align:-.125em;flex-shrink:0"><use href="#sa-icon-mic"></use></svg></div>
           <div style="min-width:0;"><div class="now-label">अभी चल रहा है • NOW ANNOUNCING</div><div class="now-title" id="nowTitle">22436 वंदे भारत एक्सप्रेस • आ रही है</div></div>
         </div>
         <div class="eq-bars" id="eqBars"></div>
