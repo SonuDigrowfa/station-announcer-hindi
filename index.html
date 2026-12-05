@@ -9,7 +9,7 @@
   <meta name="keywords" content="station announcer, indian railway station announcer, railway announcement generator hindi, train announcement simulator, platform announcement audio, railway chime sound, train number lookup" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://station-announcer-hindi.vercel.app/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ea580c%22%2F%3E%3Cg%20transform%3D%22translate(11%2011)%20scale(1.75)%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2010%2017-5v14l-17-5zM8%2015l2%205h3l-2-4M20%2010a2%202%200%200%201%200%204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Station Announcer — Indian Railway Hindi &amp; English Announcement Generator" />
@@ -170,7 +170,18 @@
           <button class="lang-btn active" data-lang="hi"><strong>केवल हिंदी</strong><small>Pure Hindi</small></button>
           <button class="lang-btn" data-lang="bi"><strong>हिंदी + इंग्लिश</strong><small>Bilingual</small></button>
           <button class="lang-btn" data-lang="en"><strong>English</strong><small>Indian English</small></button>
+          <button class="lang-btn" type="button" data-lang="mr"><strong lang="mr-IN">मराठी</strong><small>Marathi</small></button>
+          <button class="lang-btn" type="button" data-lang="ta"><strong lang="ta-IN">தமிழ்</strong><small>Tamil</small></button>
+          <button class="lang-btn" type="button" data-lang="te"><strong lang="te-IN">తెలుగు</strong><small>Telugu</small></button>
+          <button class="lang-btn" type="button" data-lang="kn"><strong lang="kn-IN">ಕನ್ನಡ</strong><small>Kannada</small></button>
+          <button class="lang-btn" type="button" data-lang="ml"><strong lang="ml-IN">മലയാളം</strong><small>Malayalam</small></button>
+          <button class="lang-btn" type="button" data-lang="bn"><strong lang="bn-IN">বাংলা</strong><small>Bengali</small></button>
+          <button class="lang-btn" type="button" data-lang="or"><strong lang="or-IN">ଓଡ଼ିଆ</strong><small>Odia</small></button>
+          <button class="lang-btn" type="button" data-lang="gu"><strong lang="gu-IN">ગુજરાતી</strong><small>Gujarati</small></button>
+          <button class="lang-btn" type="button" data-lang="pa"><strong lang="pa-IN">ਪੰਜਾਬੀ</strong><small>Punjabi</small></button>
+          <button class="lang-btn" type="button" data-lang="as"><strong lang="as-IN">অসমীয়া</strong><small>Assamese</small></button>
         </div>
+        <div id="voiceNotice" class="lookup-status err" role="status" hidden></div>
       </div>
 
       <div>
@@ -272,6 +283,7 @@
     </div>
   </footer>
 
+  <script src="languages.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
