@@ -42,30 +42,40 @@ module.exports = async function handler(req, res) {
         if (t && t.length > 2 && !/train enquiry/i.test(t)) name = t;
       }
 
-      const stations = [];
-      const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
-      let m;
-      while ((m = rowRegex.exec(html)) !== null) {
-        const row = m[1];
-        const tds = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)].map(x => x[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
-        if (tds.length >= 3) {
-          for (let i = 0; i < Math.min(3, tds.length - 1); i++) {
-            if (/^[A-Z]{2,5}$/.test(tds[i]) && tds[i + 1] && tds[i + 1].length > 2 && !/^(Arr|Dep|Day|Dist)/i.test(tds[i + 1])) {
-              const st = cleanStation(tds[i + 1]);
-              if (st && !stations.includes(st)) stations.push(st);
-              break;
-            }
+      const textOf = (s) => s.replace(/<[^>]*>/g, " ")
+        .replace(/&(?:nbsp|#160);/gi, " ").replace(/&amp;/gi, "&")
+        .replace(/\s+/g, " ").trim();
+
+      // Current eRail schedules list stations in order, with the code in parentheses.
+      const section = html.match(/<h[2-6]\b[^>]*>\s*Stations on this route\s*<\/h[2-6]>([\s\S]*?)(?=<h[1-6]\b|$)/i);
+      let stops = section ? [...section[1].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)]
+        .map((m) => textOf(m[1]))
+        .filter((label) => /\s+\([A-Z][A-Z0-9]{0,5}\)$/i.test(label))
+        .map((label) => label.replace(/\s+\([A-Z][A-Z0-9]{0,5}\)$/i, "").trim()) : [];
+
+      // Also accept the timetable itself: stop number, station name, arrival, departure.
+      if (stops.length < 2) {
+        const tables = html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi);
+        const clock = /^(?:\d{1,2}[:.]\d{2}|first|last|[-–—]+)$/i;
+        for (const [, table] of tables) {
+          const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)]
+            .map(([, row]) => [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)]
+              .map(([, cell]) => textOf(cell)));
+          const rowsWithTimes = rows.filter(([n, station, arr, dep]) =>
+            /^\d+$/.test(n || "") && station && clock.test(arr || "") && clock.test(dep || ""));
+          if (rowsWithTimes.length >= 2 &&
+              (rows.some((cells) => cells.some((cell) => /^station(?: name)?$/i.test(cell))) ||
+               /^first$/i.test(rowsWithTimes[0][2]) && /^last$/i.test(rowsWithTimes.at(-1)[3]))) {
+            stops = rowsWithTimes.map((row) => row[1].replace(/\s+\(PQ\)$/i, ""));
+            break;
           }
         }
       }
 
-      if (stations.length >= 2) {
-        const from = stations[0];
-        const to = stations[stations.length - 1];
-        const mids = stations.slice(1, -1);
-        const step = Math.max(1, Math.floor(mids.length / 4));
-        const via = [];
-        for (let i = 0; i < mids.length && via.length < 4; i += step) via.push(mids[i]);
+      if (stops.length >= 2) {
+        const from = stops[0];
+        const to = stops[stops.length - 1];
+        const via = stops.slice(1, -1);
         return res.status(200).json({
           ok: true,
           source: "erail-enquiry",
@@ -95,6 +105,7 @@ module.exports = async function handler(req, res) {
         const from = cleanStation(cols[2] || "");
         const to = cleanStation(cols[4] || "");
         if (name && from && to) {
+          res.setHeader("Cache-Control", "no-store");
           return res.status(200).json({
             ok: true,
             source: "erail-feed",
@@ -125,6 +136,7 @@ module.exports = async function handler(req, res) {
         const from = cleanStation(p.from_station_name || "");
         const to = cleanStation(p.to_station_name || "");
         if (name && from && to) {
+          res.setHeader("Cache-Control", "no-store");
           return res.status(200).json({
             ok: true,
             source: "datameet",
